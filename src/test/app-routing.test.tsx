@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the medical scissors demo route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/medical-scissors-demo");
+
+    expect(matches.at(-1)?.routeId).toBe("/medical-scissors-demo");
+  });
 });

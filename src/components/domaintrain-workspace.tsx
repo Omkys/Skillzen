@@ -706,7 +706,7 @@ function renderOverview({
         eyebrow={platformAdmin ? "PLATFORM OVERVIEW" : roleSubtitles[role].toUpperCase()}
         title={`Good morning, ${platformAdmin ? "Meera" : role === "Training Content Writer" ? "Jordan" : "Priya"}`}
         description={platformAdmin ? "A clear view of training, institutions, and compliance across your workspace." : "Here’s what needs your attention today."}
-        action={platformAdmin ? <Button variant="outline" onClick={openRegistration}><Plus size={15} /> Register institution</Button> : undefined}
+        action={<div className="flex flex-wrap gap-2"><Button asChild variant="outline"><Link to="/medical-scissors-demo"><BookOpen size={15} /> Scissors safety demo</Link></Button>{platformAdmin && <Button variant="outline" onClick={openRegistration}><Plus size={15} /> Register institution</Button>}</div>}
       />
       <div className="metric-grid">
         <Metric label={platformAdmin ? "Active institutions" : "Total employees"} value={platformAdmin ? "28" : "1,248"} detail={platformAdmin ? "+3 this month" : "Across 8 departments"} icon={BriefcaseBusiness} trend={platformAdmin ? "+12.5%" : undefined} />

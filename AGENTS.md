@@ -31,3 +31,4 @@ use the editor.
 
 ## Project architecture
 - Keep DomainTrain's prototype data and workflow rules in browser-safe frontend modules, with role-specific views sharing one local mock-state workspace; this keeps the demo coherent without implying production services.
+- Keep one-off presentation training content and learner progress in browser-safe frontend modules, exposed as a dedicated route so a hospital demo can be opened without changing role state.

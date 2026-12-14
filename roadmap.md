@@ -5,4 +5,4 @@
 - [x] Run focused workflow tests and verify desktop/mobile preview behavior.
 
 ## Quick hospital demo
-- [ ] Add and verify a medical scissors safety course with lesson progress, video, quiz, and completion.
+- [x] Add and verify a medical scissors safety course with lesson progress, video, quiz, and completion.

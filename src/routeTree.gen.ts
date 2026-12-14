@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MedicalScissorsDemoRouteImport } from './routes/medical-scissors-demo'
 import { Route as RegisterRouteImport } from './routes/register'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalScissorsDemoRoute = MedicalScissorsDemoRouteImport.update({
+  id: '/medical-scissors-demo',
+  path: '/medical-scissors-demo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -25,27 +31,31 @@ const RegisterRoute = RegisterRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/medical-scissors-demo': typeof MedicalScissorsDemoRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/medical-scissors-demo': typeof MedicalScissorsDemoRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/medical-scissors-demo': typeof MedicalScissorsDemoRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/register'
+  fullPaths: '/' | '/medical-scissors-demo' | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/register'
-  id: '__root__' | '/' | '/register'
+  to: '/' | '/medical-scissors-demo' | '/register'
+  id: '__root__' | '/' | '/medical-scissors-demo' | '/register'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MedicalScissorsDemoRoute: typeof MedicalScissorsDemoRoute
   RegisterRoute: typeof RegisterRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-scissors-demo': {
+      id: '/medical-scissors-demo'
+      path: '/medical-scissors-demo'
+      fullPath: '/medical-scissors-demo'
+      preLoaderRoute: typeof MedicalScissorsDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MedicalScissorsDemoRoute: MedicalScissorsDemoRoute,
   RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
