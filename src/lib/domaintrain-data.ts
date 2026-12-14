@@ -52,6 +52,17 @@ export type Assignment = {
   score?: number;
 };
 
+export type DemoEnquiry = {
+  id: string;
+  institution: string;
+  domain: string;
+  contact: string;
+  courses: string;
+  employees: number;
+  status: string;
+  updated: string;
+};
+
 export const initialCourses: Course[] = [
   {
     id: "DT-1048",
@@ -234,10 +245,10 @@ export const institutionNames = [
   "SwiftFleet Transport",
 ];
 
-export const initialEnquiries = [
+export const initialEnquiries: DemoEnquiry[] = [
   {
     id: "ENQ-2408",
-    institution: institutionNames[0],
+    institution: "Greenfield Multispeciality Hospital",
     domain: "Healthcare",
     contact: "Meera Kapoor",
     courses: "Infection control, Fire safety",

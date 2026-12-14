@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Activity,
@@ -74,6 +74,7 @@ import {
   type Course,
   type PrototypeRole,
 } from "@/lib/domaintrain-data";
+import { takeRegistrationEnquiry } from "@/lib/domaintrain-registration";
 import { canActivateTrainingAccess, getDefaultDueDate } from "@/lib/domaintrain-workflow";
 
 type ViewKey =
@@ -241,7 +242,7 @@ function Metric({
   value: string;
   detail: string;
   icon: LucideIcon;
-  trend?: string;
+  trend?: string | undefined;
   tone?: "blue" | "green" | "amber" | "coral";
 }) {
   return (
@@ -298,6 +299,16 @@ export function DomainTrainWorkspace() {
   const [createdCertificates, setCreatedCertificates] = useState<string[]>([]);
   const [reminderSent, setReminderSent] = useState(false);
 
+  useEffect(() => {
+    const newEnquiry = takeRegistrationEnquiry();
+    if (!newEnquiry) return;
+    setEnquiries((current) => current.some((enquiry) => enquiry.id === newEnquiry.id)
+      ? current
+      : [newEnquiry, ...current]);
+    setView("enquiries");
+    setNotice(`Enquiry received for ${newEnquiry.institution}; status is New.`);
+  }, []);
+
   const availableViews = roleViews[role];
   const groupedNav = navigationGroups
     .map((group) => ({ ...group, items: group.items.filter((item) => availableViews.includes(item.key)) }))
@@ -314,10 +325,7 @@ export function DomainTrainWorkspace() {
     return assignments.filter((assignment) => `${assignment.employee} ${assignment.course} ${assignment.department}`.toLowerCase().includes(normalizedQuery));
   }, [assignments, query]);
   const selectedLearning = assignments.find((assignment) => assignment.id === selectedLearningId);
-  const totalEmployees = 1248;
-  const completionRate = assignments.length > 0
-    ? Math.round((assignments.filter((assignment) => assignment.status === "Completed").length / assignments.length) * 100)
-    : 0;
+  const completionRate = 76;
 
   function navigateTo(nextView: ViewKey) {
     setView(nextView);
@@ -661,7 +669,7 @@ export function DomainTrainWorkspace() {
                 <div className="learning-result learning-result-fail"><div className="result-icon result-icon-fail"><AlertCircle size={23} /></div><div className="mt-3 text-lg font-semibold">Not quite — try again</div><div className="mt-1 text-sm text-muted-foreground">You scored 72%. A score of 80% is needed to pass. Your lessons are saved.</div><Button className="mt-5" onClick={() => setLearningStage("quiz")}>Retake final quiz</Button></div>
               )}
               {learningStage === "passed" && (
-                <div className="learning-result"><div className="result-icon result-icon-pass"><CheckCircle2 size={23} /></div><div className="mt-3 text-lg font-semibold">Training complete</div><div className="mt-1 text-sm text-muted-foreground">You scored 88%. Your certificate has been issued and reminders have stopped.</div><Button className="mt-5" onClick={closeDialog}>View my certificate</Button></div>
+                <div className="learning-result"><div className="result-icon result-icon-pass"><CheckCircle2 size={23} /></div><div className="mt-3 text-lg font-semibold">Training complete</div><div className="mt-1 text-sm text-muted-foreground">You scored 88%. Your certificate has been issued and reminders have stopped.</div><Button className="mt-5" onClick={() => { closeDialog(); navigateTo("certificates"); }}>View my certificate</Button></div>
               )}
             </>
           )}
@@ -703,7 +711,7 @@ function renderOverview({
       <div className="metric-grid">
         <Metric label={platformAdmin ? "Active institutions" : "Total employees"} value={platformAdmin ? "28" : "1,248"} detail={platformAdmin ? "+3 this month" : "Across 8 departments"} icon={BriefcaseBusiness} trend={platformAdmin ? "+12.5%" : undefined} />
         <Metric label="Training completion" value={`${completionRate || 76}%`} detail="Across assigned training" icon={GraduationCap} tone="green" trend="+8.2%" />
-        <Metric label="Overdue assignments" value={String(overdue || 12)} detail="Across 4 departments" icon={Clock3} tone="amber" />
+        <Metric label="Overdue assignments" value="12" detail="Across 4 departments" icon={Clock3} tone="amber" />
         <Metric label="Certificates expiring" value="18" detail="Within the next 30 days" icon={FileCheck2} tone="coral" />
       </div>
       <div className="dashboard-grid mt-6">
@@ -937,7 +945,7 @@ function renderInstitutions({
 }
 
 function renderPeople({ openAssignment }: { openAssignment: () => void }) {
-  const people = [
+  const people: [string, string, string, string, string, string][] = [
     ["PN", "Dr. Priya Nair", "Critical Care", "Senior Nurse", "5 of 6", "Active"],
     ["DT", "Daniel Thomas", "Nursing", "Staff Nurse", "3 of 5", "Active"],
     ["AR", "Aisha Rahman", "Nursing", "Nurse Educator", "6 of 6", "Active"],

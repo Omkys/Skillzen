@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, HeartPulse, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { storeRegistrationEnquiry } from "@/lib/domaintrain-registration";
 import {
   Select,
   SelectContent,
@@ -31,7 +32,20 @@ function InstitutionRegistration() {
 
   function submitRegistration(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setReference(`DT-ENQ-${Math.floor(2400 + Math.random() * 600)}`);
+    const formData = new FormData(event.currentTarget);
+    const referenceId = `DT-ENQ-${Math.floor(2400 + Math.random() * 600)}`;
+    const employeeCount = Number(formData.get("employees") ?? 1);
+    setReference(referenceId);
+    storeRegistrationEnquiry({
+      id: referenceId,
+      institution: String(formData.get("institution") ?? "New institution"),
+      domain: String(formData.get("domain") ?? "Healthcare"),
+      contact: String(formData.get("contact") ?? "Institution contact"),
+      courses: String(formData.get("topics") ?? formData.get("categories") ?? "Training requirements to be discussed"),
+      employees: Number.isFinite(employeeCount) && employeeCount > 0 ? employeeCount : 1,
+      status: "New",
+      updated: "Just now",
+    });
     setSubmitted(true);
   }
 
