@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep DomainTrain's prototype data and workflow rules in browser-safe frontend modules, with role-specific views sharing one local mock-state workspace; this keeps the demo coherent without implying production services.
